@@ -33,6 +33,15 @@ def test_holiday_name():
     assert C.holiday_name("2023-12-25") is not None and C.holiday_name("2023-12-26") is None
 
 
+def test_holiday_names_are_spanish_whatever_the_locale(monkeypatch):
+    for lang in ("C.UTF-8", "en_US.UTF-8", ""):
+        monkeypatch.setenv("LANG", lang)
+        C._co.cache_clear()
+        assert C.holiday_name("2023-12-25") == "Navidad"
+        assert C.holiday_name("2024-01-08") == "Día de los Reyes Magos (observado)"
+    C._co.cache_clear()
+
+
 def test_holy_week_and_season():
     # Pascua 2023: 9 de abril -> Semana Santa (lunes a sábado) del 3 al 8 de abril
     d = pd.to_datetime(["2023-04-02", "2023-04-03", "2023-04-08", "2023-04-09", "2023-12-19", "2023-12-20", "2024-01-10", "2024-01-11"])

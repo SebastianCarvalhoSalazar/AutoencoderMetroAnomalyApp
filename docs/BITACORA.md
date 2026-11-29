@@ -367,3 +367,9 @@ Formato: `## AAAA-MM-DD — [Fase/Tarea] título` · **Cambio** · **Decisión**
 - **Artefactos:** reconstruidos (código `16b3ab3`; el manifiesto registra `02d9247`, que solo añade documentación) y con determinismo re-verificado.
 - **Pruebas:** 194 rápidas y 2 E2E aprobadas; cobertura del 84,8 %.
 - **Informe:** `docs/validacion/F10_fase3_plataforma.md` §7.
+
+## 2026-11-29 — Defecto: nombres de festivos dependientes del entorno (corregido)
+
+`holidays` toma el idioma de la variable LANG: en GitHub Actions (LANG=C.UTF-8) `holiday_name` devolvía "Christmas Day" y en
+local "Navidad". Afectaba las notas de calendario de la app y cualquier lógica que use el nombre. Corrección: `language="es"` fijo
+en `calendar._co`, con prueba que recorre varios LANG. Detectado por el CI de la rama de investigación (prueba de M1).
