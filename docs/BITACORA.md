@@ -554,3 +554,8 @@ Festivos en holdout 11,1 % (exigido ≤ 10 %): Navidad y Año Nuevo siguen alert
 Causa: la franja de las 04 h de Navidad 2019 y Año Nuevo 2020 casi sin registros (41 y 1) arrastra el efecto estimado a esa hora;
 en 2023–2024 sí opera. Exploratorio (no confirmatorio): con festivos solo desde 2022 los scores bajan a 2,66 y 3,46. No se adopta.
 Detector: `src/metro_anomaly/detectors_mixtos.py` (con pruebas); script: `scripts/investigacion_mixtos/m1_festivos.py`.
+## 2026-11-29 — Defecto: nombres de festivos dependientes del entorno (corregido)
+
+`holidays` toma el idioma de la variable LANG: en GitHub Actions (LANG=C.UTF-8) `holiday_name` devolvía "Christmas Day" y en
+local "Navidad". Afectaba las notas de calendario de la app y cualquier lógica que use el nombre. Corrección: `language="es"` fijo
+en `calendar._co`, con prueba que recorre varios LANG. Detectado por el CI de la rama de investigación (prueba de M1).

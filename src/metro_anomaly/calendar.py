@@ -37,7 +37,9 @@ ELECTION_DAYS = {"2019-10-27": "Elecciones de autoridades locales", "2022-03-13"
 
 @lru_cache(maxsize=None)
 def _co(years: tuple[int, ...]):
-    return holidays.Colombia(years=list(years))
+    # Idioma fijo: sin él, ``holidays`` toma el idioma de la variable LANG y los nombres cambian según el entorno
+    # (p. ej., "Christmas Day" en GitHub Actions frente a "Navidad" en local; docs/BITACORA.md).
+    return holidays.Colombia(years=list(years), language="es")
 
 
 def is_holiday(dates) -> np.ndarray:
