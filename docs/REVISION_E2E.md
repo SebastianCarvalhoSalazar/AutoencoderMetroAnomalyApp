@@ -76,3 +76,13 @@ volvió decenas de veces más lento: cada proceso usa todos los núcleos (OpenMP
 
 **Dictamen de la revisión:** el código de la PR #1 está listo para fusionarse a `master`. Lo que no está listo es el despliegue
 (dictamen de producción y R10), que no forma parte de esta fusión.
+
+## Plan de recursos del README: ejecutado (2026-11-29)
+
+11 recursos en `docs/assets/readme/` (2,7 MB en total; el mayor, el GIF de 19 fotogramas, 1,04 MB), enlazados desde las secciones
+"Arquitectura" (Mermaid) y "La app, módulo por módulo" del README. Se generan con `make readme-assets` (`scripts/readme_assets.py`,
+que reutiliza `tests/e2e/guia_visual.js` y añade `tests/e2e/readme_assets.js`). `tests/unit/test_readme_assets.py` comprueba que
+cada imagen enlazada existe, pesa menos de 2 MB, tiene texto alternativo, que no hay imágenes huérfanas y que el total es menor de
+10 MB. Cambios frente al plan: el GIF se arma con Pillow en lugar de ffmpeg (el ffmpeg de Playwright es una versión reducida) y las
+capturas usan escala 1, como la guía visual existente, para mantener el repositorio liviano. Las capturas de carga de archivo usan
+archivos de prueba derivados de los datos reales, y el README lo indica.
