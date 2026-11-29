@@ -25,6 +25,9 @@ LINEA_A = {"01_vista_general_anomalia.png": "01_linea_a_veredicto.png", "02_graf
            "05_carga_de_archivo.png": "05_carga_archivo.png", "07_problema_de_datos.png": "06_problema_datos.png"}
 RED = {"red_dia.png": "07_red_dia.png", "pronostico.png": "09_pronostico.png", "catalogo.png": "10_catalogo.png",
        "movil_red.png": "11_movil_red.png"}
+INVESTIGACION = (ROOT / "pages" / "3_Investigacion_modelos.py").exists()
+if INVESTIGACION:
+    RED["investigacion.png"] = "12_investigacion_modelos.png"
 
 
 def _port():
@@ -67,7 +70,8 @@ def main():
                     time.sleep(1)
             url = f"http://127.0.0.1:{port}"
             subprocess.run([node, str(ROOT / "tests/e2e/guia_visual.js"), url, str(tmp / "fx"), str(tmp / "a")], env=env, check=True, timeout=900)
-            subprocess.run([node, str(ROOT / "tests/e2e/readme_assets.js"), url, str(tmp / "red")], env=env, check=True, timeout=900)
+            extra = ["--investigacion"] if INVESTIGACION else []
+            subprocess.run([node, str(ROOT / "tests/e2e/readme_assets.js"), url, str(tmp / "red"), *extra], env=env, check=True, timeout=900)
         finally:
             srv.terminate(); srv.wait(timeout=30)
         OUT.mkdir(parents=True, exist_ok=True)

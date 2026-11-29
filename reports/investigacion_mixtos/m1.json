@@ -1,0 +1,472 @@
+{
+ "veredicto": "NO CUMPLE",
+ "criterios": {
+  "c1_festivos_holdout_le_10pct": false,
+  "c2_recall_moderado_sin_perdida": true,
+  "c3_D1_tasa_2_10pct_y_D4_T5_ge_095": true,
+  "c4_replica_2019_festivos_le_vigente_y_D6": true
+ },
+ "umbral_m1": 7.665791475946363,
+ "umbral_vigente": 7.3880478521949176,
+ "metricas_m1": {
+  "dev": {
+   "tasa_alertas": 0.05043859649122807,
+   "tasa_alertas_festivos": 0.08333333333333333,
+   "n_dias": 456,
+   "cobertura_real": 1.0,
+   "cobertura_inyectada": 1.0,
+   "recall_T1_leve": 0.34649122807017546,
+   "recall_T1_moderada": 0.756578947368421,
+   "recall_T1_severa": 0.9802631578947368,
+   "recall_T2_leve": 0.06359649122807018,
+   "recall_T2_moderada": 0.27631578947368424,
+   "recall_T2_severa": 0.8464912280701754,
+   "recall_T3_leve": 0.05921052631578947,
+   "recall_T3_moderada": 0.24342105263157895,
+   "recall_T3_severa": 0.7149122807017544,
+   "recall_T4_cero": 1.0,
+   "recall_T4_desfase": 0.9605263157894737,
+   "recall_T4_duplicada": 0.7039473684210527,
+   "recall_T5_perfil_festivo": 0.9803921568627451,
+   "recall_leve": 0.1564327485380117,
+   "recall_moderada": 0.42543859649122806,
+   "recall_severa": 0.8790269559500329,
+   "localizacion_hora": 0.9589197413465196,
+   "recall_moderada_media": 0.4254385964912281
+  },
+  "holdout": {
+   "tasa_alertas": 0.024725274725274724,
+   "tasa_alertas_festivos": 0.1111111111111111,
+   "n_dias": 364,
+   "cobertura_real": 1.0,
+   "cobertura_inyectada": 1.0,
+   "recall_T1_leve": 0.2774725274725275,
+   "recall_T1_moderada": 0.728021978021978,
+   "recall_T1_severa": 0.9835164835164835,
+   "recall_T2_leve": 0.054945054945054944,
+   "recall_T2_moderada": 0.532967032967033,
+   "recall_T2_severa": 0.9258241758241759,
+   "recall_T3_leve": 0.027472527472527472,
+   "recall_T3_moderada": 0.24175824175824176,
+   "recall_T3_severa": 0.6538461538461539,
+   "recall_T4_cero": 1.0,
+   "recall_T4_desfase": 0.9478021978021978,
+   "recall_T4_duplicada": 0.75,
+   "recall_T5_perfil_festivo": 1.0,
+   "recall_leve": 0.11996336996336997,
+   "recall_moderada": 0.5009157509157509,
+   "recall_severa": 0.8891178895300906,
+   "localizacion_hora": 0.9809010773751224,
+   "recall_moderada_media": 0.5009157509157509
+  },
+  "ext2019": {
+   "tasa_alertas": 0.0782312925170068,
+   "tasa_alertas_festivos": 0.06666666666666667,
+   "n_dias": 294,
+   "cobertura_real": 1.0,
+   "cobertura_inyectada": 1.0,
+   "recall_T1_leve": 0.41156462585034015,
+   "recall_T1_moderada": 0.7789115646258503,
+   "recall_T1_severa": 0.9897959183673469,
+   "recall_T2_leve": 0.5306122448979592,
+   "recall_T2_moderada": 0.6972789115646258,
+   "recall_T2_severa": 0.8809523809523809,
+   "recall_T3_leve": 0.09183673469387756,
+   "recall_T3_moderada": 0.4931972789115646,
+   "recall_T3_severa": 0.8537414965986394,
+   "recall_T4_cero": 1.0,
+   "recall_T4_desfase": 0.9659863945578231,
+   "recall_T4_duplicada": 0.8299319727891157,
+   "recall_T5_perfil_festivo": 1.0,
+   "recall_leve": 0.34467120181405897,
+   "recall_moderada": 0.6564625850340136,
+   "recall_severa": 0.9279509453244762,
+   "localizacion_hora": 0.9464475079533404,
+   "recall_moderada_media": 0.6564625850340137
+  }
+ },
+ "metricas_vigente": {
+  "holdout": {
+   "tasa_alertas": 0.02197802197802198,
+   "tasa_alertas_festivos": 0.1111111111111111,
+   "n_dias": 364,
+   "cobertura_real": 1.0,
+   "cobertura_inyectada": 1.0,
+   "recall_T1_leve": 0.2967032967032967,
+   "recall_T1_moderada": 0.7445054945054945,
+   "recall_T1_severa": 0.9862637362637363,
+   "recall_T2_leve": 0.04945054945054945,
+   "recall_T2_moderada": 0.521978021978022,
+   "recall_T2_severa": 0.9203296703296703,
+   "recall_T3_leve": 0.024725274725274724,
+   "recall_T3_moderada": 0.25274725274725274,
+   "recall_T3_severa": 0.6813186813186813,
+   "recall_T4_cero": 1.0,
+   "recall_T4_desfase": 0.9478021978021978,
+   "recall_T4_duplicada": 0.760989010989011,
+   "recall_T5_perfil_festivo": 1.0,
+   "recall_leve": 0.12362637362637363,
+   "recall_moderada": 0.5064102564102564,
+   "recall_severa": 0.8944765045342127,
+   "localizacion_hora": 0.9831162566328991,
+   "recall_moderada_media": 0.5064102564102564
+  },
+  "ext2019": {
+   "tasa_alertas": 0.07482993197278912,
+   "tasa_alertas_festivos": 0.06666666666666667,
+   "n_dias": 294,
+   "cobertura_real": 1.0,
+   "cobertura_inyectada": 1.0,
+   "recall_T1_leve": 0.41496598639455784,
+   "recall_T1_moderada": 0.782312925170068,
+   "recall_T1_severa": 0.9897959183673469,
+   "recall_T2_leve": 0.5374149659863946,
+   "recall_T2_moderada": 0.6870748299319728,
+   "recall_T2_severa": 0.8469387755102041,
+   "recall_T3_leve": 0.08843537414965986,
+   "recall_T3_moderada": 0.5,
+   "recall_T3_severa": 0.8707482993197279,
+   "recall_T4_cero": 1.0,
+   "recall_T4_desfase": 0.9659863945578231,
+   "recall_T4_duplicada": 0.8299319727891157,
+   "recall_T5_perfil_festivo": 0.9948186528497409,
+   "recall_leve": 0.3469387755102041,
+   "recall_moderada": 0.6564625850340136,
+   "recall_severa": 0.9248850281042412,
+   "localizacion_hora": 0.9472016895459345,
+   "recall_moderada_media": 0.6564625850340136
+  },
+  "dev": {
+   "tasa_alertas": 0.05043859649122807,
+   "tasa_alertas_festivos": 0.08333333333333333,
+   "n_dias": 456,
+   "cobertura_real": 1.0,
+   "cobertura_inyectada": 1.0,
+   "recall_T1_leve": 0.3684210526315789,
+   "recall_T1_moderada": 0.7653508771929824,
+   "recall_T1_severa": 0.9824561403508771,
+   "recall_T2_leve": 0.06578947368421052,
+   "recall_T2_moderada": 0.27850877192982454,
+   "recall_T2_severa": 0.8618421052631579,
+   "recall_T3_leve": 0.05921052631578947,
+   "recall_T3_moderada": 0.25219298245614036,
+   "recall_T3_severa": 0.7258771929824561,
+   "recall_T4_cero": 1.0,
+   "recall_T4_desfase": 0.9671052631578947,
+   "recall_T4_duplicada": 0.7149122807017544,
+   "recall_T5_perfil_festivo": 0.9803921568627451,
+   "recall_leve": 0.16447368421052633,
+   "recall_moderada": 0.43201754385964913,
+   "recall_severa": 0.8859303090072321,
+   "localizacion_hora": 0.9635475385193536,
+   "recall_moderada_media": 0.43201754385964913
+  }
+ },
+ "diferencia_recall_moderado": {
+  "diferencia": -0.005494505494505495,
+  "ic_inf": -0.01831754801368061,
+  "ic_sup": 0.007247865793130824,
+  "n": 1092
+ },
+ "efectos": {
+  "Navidad (ajuste 2023-12)": {
+   "u_medio": -0.521,
+   "mu_medio": -0.092,
+   "peso_propio_medio": 0.882,
+   "n_obs_festivos": 49
+  },
+  "Año Nuevo (ajuste 2023-12)": {
+   "u_medio": -0.746,
+   "mu_medio": -0.092,
+   "peso_propio_medio": 0.882,
+   "n_obs_festivos": 49
+  },
+  "Navidad (ajuste 2024-01)": {
+   "u_medio": -0.538,
+   "mu_medio": -0.093,
+   "peso_propio_medio": 0.919,
+   "n_obs_festivos": 51
+  },
+  "Año Nuevo (ajuste 2024-01)": {
+   "u_medio": -0.741,
+   "mu_medio": -0.093,
+   "peso_propio_medio": 0.885,
+   "n_obs_festivos": 51
+  }
+ },
+ "festivos": {
+  "holdout": [
+   {
+    "index": "2023-07-03",
+    "festivo": "San Pedro y San Pablo (observado)",
+    "score_vigente": "0.01",
+    "alerta_vigente": "False",
+    "score_m1": "0.14",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2023-07-20",
+    "festivo": "Día de la Independencia",
+    "score_vigente": "5.09",
+    "alerta_vigente": "False",
+    "score_m1": "1.68",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2023-08-07",
+    "festivo": "Batalla de Boyacá",
+    "score_vigente": "3.44",
+    "alerta_vigente": "False",
+    "score_m1": "2.29",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2023-08-21",
+    "festivo": "La Asunción (observado)",
+    "score_vigente": "1.98",
+    "alerta_vigente": "False",
+    "score_m1": "2.48",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2023-10-16",
+    "festivo": "Día de la Raza (observado)",
+    "score_vigente": "1.1",
+    "alerta_vigente": "False",
+    "score_m1": "0.25",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2023-11-06",
+    "festivo": "Día de Todos los Santos (observado)",
+    "score_vigente": "2.43",
+    "alerta_vigente": "False",
+    "score_m1": "1.96",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2023-11-13",
+    "festivo": "Independencia de Cartagena (observado)",
+    "score_vigente": "0.92",
+    "alerta_vigente": "False",
+    "score_m1": "2.22",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2023-12-08",
+    "festivo": "La Inmaculada Concepción",
+    "score_vigente": "6.86",
+    "alerta_vigente": "False",
+    "score_m1": "2.38",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2023-12-25",
+    "festivo": "Navidad",
+    "score_vigente": "8.67",
+    "alerta_vigente": "True",
+    "score_m1": "10.65",
+    "alerta_m1": "True"
+   },
+   {
+    "index": "2024-01-01",
+    "festivo": "Año Nuevo",
+    "score_vigente": "10.68",
+    "alerta_vigente": "True",
+    "score_m1": "19.22",
+    "alerta_m1": "True"
+   },
+   {
+    "index": "2024-01-08",
+    "festivo": "Día de los Reyes Magos (observado)",
+    "score_vigente": "1.99",
+    "alerta_vigente": "False",
+    "score_m1": "0.58",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2024-03-25",
+    "festivo": "Día de San José (observado)",
+    "score_vigente": "1.37",
+    "alerta_vigente": "False",
+    "score_m1": "1.78",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2024-03-28",
+    "festivo": "Jueves Santo",
+    "score_vigente": "2.14",
+    "alerta_vigente": "False",
+    "score_m1": "1.18",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2024-03-29",
+    "festivo": "Viernes Santo",
+    "score_vigente": "5.72",
+    "alerta_vigente": "False",
+    "score_m1": "1.06",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2024-05-01",
+    "festivo": "Día del Trabajo",
+    "score_vigente": "1.64",
+    "alerta_vigente": "False",
+    "score_m1": "2.23",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2024-05-13",
+    "festivo": "Ascensión del señor (observado)",
+    "score_vigente": "1.9",
+    "alerta_vigente": "False",
+    "score_m1": "0.1",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2024-06-03",
+    "festivo": "Corpus Christi (observado)",
+    "score_vigente": "1.45",
+    "alerta_vigente": "False",
+    "score_m1": "1.4",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2024-06-10",
+    "festivo": "Sagrado Corazón (observado)",
+    "score_vigente": "1.33",
+    "alerta_vigente": "False",
+    "score_m1": "0.87",
+    "alerta_m1": "False"
+   }
+  ],
+  "ext2019": [
+   {
+    "index": "2019-03-25",
+    "festivo": "Día de San José (observado)",
+    "score_vigente": "0.92",
+    "alerta_vigente": "False",
+    "score_m1": "0.6",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-04-18",
+    "festivo": "Jueves Santo",
+    "score_vigente": "0.36",
+    "alerta_vigente": "False",
+    "score_m1": "0.02",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-04-19",
+    "festivo": "Viernes Santo",
+    "score_vigente": "6.03",
+    "alerta_vigente": "False",
+    "score_m1": "0.62",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-05-01",
+    "festivo": "Día del Trabajo",
+    "score_vigente": "2.61",
+    "alerta_vigente": "False",
+    "score_m1": "2.68",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-06-03",
+    "festivo": "Ascensión del señor (observado)",
+    "score_vigente": "0.19",
+    "alerta_vigente": "False",
+    "score_m1": "0.5",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-06-24",
+    "festivo": "Corpus Christi (observado)",
+    "score_vigente": "0.55",
+    "alerta_vigente": "False",
+    "score_m1": "2.0",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-07-01",
+    "festivo": "Sagrado Corazón (observado); San Pedro y San Pablo (observado)",
+    "score_vigente": "1.23",
+    "alerta_vigente": "False",
+    "score_m1": "0.53",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-07-20",
+    "festivo": "Día de la Independencia",
+    "score_vigente": "6.4",
+    "alerta_vigente": "False",
+    "score_m1": "2.98",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-08-07",
+    "festivo": "Batalla de Boyacá",
+    "score_vigente": "4.98",
+    "alerta_vigente": "False",
+    "score_m1": "3.93",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-08-19",
+    "festivo": "La Asunción (observado)",
+    "score_vigente": "0.13",
+    "alerta_vigente": "False",
+    "score_m1": "3.79",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-10-14",
+    "festivo": "Día de la Raza (observado)",
+    "score_vigente": "0.49",
+    "alerta_vigente": "False",
+    "score_m1": "1.04",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-11-04",
+    "festivo": "Día de Todos los Santos (observado)",
+    "score_vigente": "0.32",
+    "alerta_vigente": "False",
+    "score_m1": "0.14",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-11-11",
+    "festivo": "Independencia de Cartagena",
+    "score_vigente": "3.11",
+    "alerta_vigente": "False",
+    "score_m1": "0.92",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-12-08",
+    "festivo": "La Inmaculada Concepción",
+    "score_vigente": "6.55",
+    "alerta_vigente": "False",
+    "score_m1": "2.64",
+    "alerta_m1": "False"
+   },
+   {
+    "index": "2019-12-25",
+    "festivo": "Navidad",
+    "score_vigente": "50.97",
+    "alerta_vigente": "True",
+    "score_m1": "40.4",
+    "alerta_m1": "True"
+   }
+  ]
+ },
+ "reproduccion": {
+  "ok": true,
+  "umbral": 7.3880478521949176
+ },
+ "diseno": "docs/investigacion_mixtos/PLAN.md"
+}

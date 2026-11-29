@@ -61,6 +61,14 @@ async function mainShot(p, file, maxH) {
   const el = pm.locator('.vega-embed').first();
   await el.scrollIntoViewIfNeeded(); await pm.waitForTimeout(400);
   await el.screenshot({ path: path.join(out, 'movil_red.png') });
+  // 5. Página de investigación de modelos (solo si existe en esta rama)
+  if (process.argv[4] === '--investigacion') {
+    const pi = await ctx.newPage();
+    await pi.goto(base.replace(/\/$/, '') + '/Investigacion_modelos', { waitUntil: 'networkidle' });
+    await pi.waitForSelector('[data-testid="stMain"] h1', { timeout: 180000 });
+    await idle(pi);
+    await mainShot(pi, 'investigacion.png', 1700);
+  }
   await b.close();
   console.log('OK');
 })().catch(e => { console.error('FALLO', e); process.exit(1); });
