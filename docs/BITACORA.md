@@ -546,3 +546,11 @@ cumple (11,1 %: Navidad y Año Nuevo). Diseño: festivo = mediana de los domingo
 identidad de festivo estimado con empírico de Bayes (efecto aleatorio por hora) sobre los festivos 2019–M−1 sin COVID. Criterio:
 D3 en holdout, sin pérdida de recall moderado (IC con límite superior ≥ 0), D1 y D4, y réplica 2019 con festivos ≤ 6,7 % y D6.
 Debilidades declaradas: el holdout ya se conoce (por eso la réplica 2019) y D3 se decide por una alerta de 18.
+
+## 2026-11-29 — [M1] Resultado: NO CUMPLE (descartada)
+
+Festivos en holdout 11,1 % (exigido ≤ 10 %): Navidad y Año Nuevo siguen alertando, con más score (10,65 y 19,22 frente a 8,67 y
+10,68). Los demás criterios se cumplen: recall moderado −0,0055 [−0,0183; +0,0072], D1 2,5 %, D4 1,00, réplica 2019 6,7 % y 7,8 %.
+Causa: la franja de las 04 h de Navidad 2019 y Año Nuevo 2020 casi sin registros (41 y 1) arrastra el efecto estimado a esa hora;
+en 2023–2024 sí opera. Exploratorio (no confirmatorio): con festivos solo desde 2022 los scores bajan a 2,66 y 3,46. No se adopta.
+Detector: `src/metro_anomaly/detectors_mixtos.py` (con pruebas); script: `scripts/investigacion_mixtos/m1_festivos.py`.

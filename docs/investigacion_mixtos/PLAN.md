@@ -67,3 +67,23 @@ Si cumple: se propone (no se aplica sin decisión) adoptarlo. Si no: se registra
 
 Festivos con alerta y sus scores en ambos modelos; efectos u_k de Navidad y Año Nuevo; tasa de alertas en festivos de DEV;
 recall severo y por tipo.
+
+## Resultado (2026-11-29, calculado después de fijar lo anterior)
+
+**M1: NO CUMPLE (descartada).** Detalle en `reports/investigacion_mixtos/m1.md`. Comprobación previa correcta (umbral 7,3880;
+festivos 11,1 % en el holdout y 6,7 % en 2019). Umbral de M1 (p95 de DEV) = 7,6658.
+
+| Criterio | Exigido | Obtenido | ¿Cumple? |
+|---|---|---|---|
+| 1. Festivos en holdout | ≤ 10 % | 11,1 % (2/18: Navidad 10,65 y Año Nuevo 19,22; con el vigente 8,67 y 10,68) | no |
+| 2. Recall moderado (M1 − vigente) | límite superior del IC ≥ 0 | −0,0055 [−0,0183; +0,0072] | sí |
+| 3. D1 y D4 en holdout | 2–10 % y ≥ 0,95 | 2,5 % y 1,00 | sí |
+| 4. Réplica 2019 | festivos ≤ 6,7 % y total ≤ 15 % | 6,7 % y 7,8 % | sí |
+
+Causa (diagnóstico posterior, descriptivo): el efecto de identidad se aprende bien en casi todas las horas (Navidad 2023:
+δ observado −0,72 a −0,93 en 05–08 h frente a u −0,70 a −0,92), pero en la franja de las 04 h los festivos de 2019 y el
+2020-01-01 casi no tienen registros (41 y 1 entradas, frente a 1 300–1 700 en 2022–2024). Esas dos observaciones arrastran u a las
+04 h a −2,0 (Navidad) y −3,1 (Año Nuevo); en 2023–2024 la franja sí opera y el z de esa hora se dispara. No se verificó con fuente
+oficial si el horario de apertura de esos días cambió. Exploratorio, sin valor confirmatorio (variante elegida tras ver el
+resultado y en el holdout ya conocido): con festivos solo desde 2022, los scores de Navidad y Año Nuevo bajan a 2,66 y 3,46.
+Una versión robusta tendría que pre-registrarse de nuevo y confirmarse con datos posteriores a 2024-06.
