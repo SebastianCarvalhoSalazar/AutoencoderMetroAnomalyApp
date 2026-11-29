@@ -53,6 +53,26 @@ salen de la app real, con datos reales, capturadas por un script reproducible (n
 6. **Honestidad**: cada captura con alerta lleva al lado la advertencia de la app ("anomalía estadística a verificar, no un
    incidente"); ninguna imagen sugiere detección temprana.
 
-## Resultado
+## Resultado (2026-11-29, commit abfa301 y siguientes)
 
-(Se completa al ejecutar.)
+Todo se ejecutó en clones nuevos de la rama con un entorno Python 3.10 nuevo instalado desde `requirements-lock.txt`.
+
+| # | Resultado | Evidencia |
+|---|---|---|
+| R1 | **Aprueba** | 0 coincidencias de patrones de secretos (incluido el notebook); ningún archivo versionado > 5 MB (el mayor, `dev/model.ipynb`, 2,5 MB); 0 archivos `__pycache__`; licencia MIT; procedencia de datos declarada en el README y `docs/DATA_CARD.md` (la de Kaggle sigue sin verificar contra el Metro, ya declarado) |
+| R2 | **Aprueba** | `make install` en 33 s sin errores |
+| R3 | **Aprueba** | 195 aprobadas, 1 omitida (TensorFlow no instalado), cobertura 84,8 %, con `LANG=C.UTF-8` |
+| R4 | **Aprueba** | GitHub Actions en el commit c94ffda: `tests` y `research` en verde. Antes, el CI de la rama de investigación detectó un defecto real (nombres de festivos según el idioma del sistema), corregido en abfa301 con prueba |
+| R5 | **Aprueba (parcial)** | `make reproduce` (12,8 min) reproduce idénticos el umbral 7,3880, la selección y todas las métricas de los modelos sin TensorFlow. Diferencias: fecha y commit de construcción, y las filas de autoencoders, que no se generan sin `--research` (comportamiento documentado en `scripts/reproduce.py`). Los autoencoders quedan cubiertos por el trabajo `research` del CI, no por una reproducción completa local |
+| R6 | **Aprueba** | `build_plataforma.py` (4,5 min): todos los artefactos de `artifacts/plataforma/` idénticos byte a byte; en el manifiesto solo cambian fecha, commit y segundos de construcción |
+| R7 | **Aprueba** | `run_daily.py` Línea A (código 0, 1 registro) y `--red --pronostico --monitor` (código 0, 46 s, 11 registros de auditoría y 209 filas de pronóstico) |
+| R8 | **Aprueba** | `make e2e`: 3 de 3 (app, página multilínea, auditoría UX) en 7,5 min |
+| R9 | **Aprueba tras corregir** | 0 enlaces relativos rotos en 37 documentos; las cifras del README coinciden con `reports/holdout.md`, `reports/externo.md` y `reports/fase3/red.md`. Corregido: título, limitación "Solo Línea A" y estructura del repositorio (faltaban la página multilínea y los módulos de la fase 3) |
+| R10 | **Condicional: no bloquea la fusión, sí un despliegue expuesto** | `pip-audit` sobre el lock: 4 de 65 paquetes con vulnerabilidades conocidas. tornado 6.5.10 (4, entre ellas denegación de servicio sin autenticación; la versión corregida 6.6 no está en el índice consultado), streamlit 1.39.0 (2: una SSRF solo en Windows y un hash débil en la caché; corregidas en 1.53.1 y 1.54.0), pillow 10.4.0 (53; 17 se corrigen en 12.x, que exige streamlit ≥ 1.54; 36 solo en 13.0, no publicada en el índice consultado), pytest 8.3.3 (1, solo desarrollo). La app no está desplegada; antes de exponerla hay que actualizar streamlit (y con él pillow) y revalidar con AppTest y E2E |
+
+**Hallazgo operativo adicional:** con varios procesos pesados a la vez (pruebas, reproducción y operación), el pronóstico GBM se
+volvió decenas de veces más lento: cada proceso usa todos los núcleos (OpenMP) y se estorban. Por separado, la misma prueba tarda
+43 s y la operación 46 s. Para el despliegue: ejecutar los trabajos en serie o fijar `OMP_NUM_THREADS` por proceso.
+
+**Dictamen de la revisión:** el código de la PR #1 está listo para fusionarse a `master`. Lo que no está listo es el despliegue
+(dictamen de producción y R10), que no forma parte de esta fusión.
