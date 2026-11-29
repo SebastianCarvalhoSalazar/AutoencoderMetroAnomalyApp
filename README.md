@@ -1,4 +1,4 @@
-# Detección de anomalías en la afluencia horaria — Línea A, Metro de Medellín
+# Detección de anomalías en la afluencia horaria — Metro de Medellín (Línea A y red multilínea)
 
 ![Logo](./assets/logo.png)
 
@@ -70,24 +70,28 @@ La verdad de terreno son **anomalías sintéticas** con un catálogo pre-registr
 - Sensibilidad ~50 % a anomalías moderadas, la más débil en aumentos por evento.
 - Falsos positivos en Navidad y Año Nuevo.
 - Readaptación lenta ante cambios de régimen.
-- Solo Línea A.
+- Los criterios D1–D7 se validaron solo en la Línea A; las otras 10 líneas usan el mismo modelo en la plataforma multilínea, con la evaluación de `docs/validacion/F10_fase3_plataforma.md`.
 - La validación primaria es sintética: faltan incidentes operativos verificados. Ver [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
 
 ## Estructura
 ```
-app.py                  App Streamlit (nueva)
-src/metro_anomaly/      data, calendar, detectors(_nn), injection, labels, evaluation, artifacts, service
+app.py                  App Streamlit: explorar una fecha o cargar un archivo (Línea A)
+pages/2_Red_multilinea.py  página de la plataforma multilínea (11 líneas, coherencia de red, pronóstico)
+src/metro_anomaly/      data, calendar, detectors(_nn), injection, labels, evaluation, artifacts, service, operations,
+                        simulation; fase 3: red (coherencia y alcance), pronostico, plataforma, operacion_red, fuentes/clima
 scripts/                data_quality, label_quality, run_eval, select_model, evaluate_holdout, evaluate_external,
-                        build_artifact, reproduce, check_determinism
+                        build_artifact, reproduce, check_determinism, run_daily, production_validation
+scripts/fase3/          eda, experimentos de red y pronóstico, build_plataforma, determinismo, simulación de operación
 tests/                  unit/, integration/, e2e/, audit/ (contraste independiente de la auditoría)
 artifacts/modelo.json   modelo final + umbral + procedencia
+artifacts/plataforma/   artefactos de la página multilínea (se reconstruyen con build_plataforma.py)
 configs/seleccion.yaml  selección congelada (y umbrales de las líneas base)
-reports/                calidad de datos, etiquetas, selección DEV, holdout, externo, determinismo
-data/                   archivos oficiales 2019–2024 + eventos_reales.csv
+reports/                calidad de datos, etiquetas, selección DEV, holdout, externo, determinismo; fase3/
+data/                   archivos oficiales 2019–2024, eventos_reales.csv, cierres_programados.csv, clima (Open-Meteo)
 legacy/                 app original (solo referencia; ver legacy/README.md)
 dev/                    notebook y artefactos originales (solo referencia de la auditoría)
 audit/                  auditoría técnica y sus experimentos
-docs/                   PLAN_MAESTRO, BITACORA, MODEL_CARD, DATA_CARD, validacion/
+docs/                   PLAN_MAESTRO, BITACORA, MODEL_CARD, DATA_CARD, REVISION_E2E, validacion/, fase3/, guia_visual/
 ```
 
 ## Validación de producción y UX (fase 2)
