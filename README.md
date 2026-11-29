@@ -1,4 +1,4 @@
-# Detección de anomalías en la afluencia horaria — Línea A, Metro de Medellín
+# Detección de anomalías en la afluencia horaria — Metro de Medellín (Línea A y red multilínea)
 
 ![Logo](./assets/logo.png)
 
@@ -17,6 +17,10 @@ Sistema que señala **días y horas cuya afluencia se desvía de lo esperado par
 >
 > La plataforma sigue sin servir para detección temprana ni localización de fallas: para eso faltan datos por estación y telemetría. Ver [`docs/validacion/F10_fase3_plataforma.md`](docs/validacion/F10_fase3_plataforma.md) y [`docs/fase3/HOJA_DE_RUTA_DATOS.md`](docs/fase3/HOJA_DE_RUTA_DATOS.md). Para reconstruir los artefactos: `python scripts/fase3/build_plataforma.py` (~12 min).
 
+![Desviación de cada línea hora a hora el 28/08/2023: la Línea A cae a las 18–19 h](docs/assets/readme/08_red_por_hora.gif)
+
+*Reproducción hora a hora de la desviación (z) de las 11 líneas el 28/08/2023, día de la suspensión de la Línea A en hora pico. Color = desviación frente a lo esperado; es una anomalía estadística a verificar, no un incidente confirmado.*
+
 ## Inicio rápido
 ```bash
 python -m venv .venv && source .venv/bin/activate   # Python 3.10
@@ -32,6 +36,7 @@ python scripts/fase3/build_plataforma.py                     # reconstruye los a
 python scripts/fase3/check_determinism_plataforma.py         # dos construcciones aisladas con hashes idénticos
 python scripts/production_validation.py                     # simulación cronológica de producción (F8)
 make e2e                                                    # E2E y auditoría UX con navegador (node + playwright)
+make readme-assets                                          # regenera las imágenes de este README desde la app real
 ```
 
 ## Cómo funciona
@@ -44,6 +49,66 @@ make e2e                                                    # E2E y auditoría U
 4. **Umbral**: cuantil 95 % de los scores fuera de muestra de DEV (presupuesto de alertas del 5 %), congelado en `artifacts/modelo.json`.
 5. **Categorías de salida:** *sin anomalía estadística*, *anomalía estadística* (con severidad empírica y frecuencia histórica), *posible problema de datos* y *efecto de medición conocido* (p. ej., no cobro electoral). Ninguna equivale a un incidente confirmado.
 6. **App** (`app.py`, `service.py`): explorar cualquier fecha del histórico o cargar un `.xlsx`/`.csv` con el formato oficial (uno o varios días; para fechas futuras se necesitan ≥ 4 semanas previas en el archivo).
+
+## Arquitectura
+```mermaid
+flowchart LR
+  D["Archivos oficiales<br/>data/*.xlsx"] --> Q["Calidad de datos<br/>data.py"]
+  Q --> C["Calendario<br/>calendar.py"]
+  C --> P["Perfil contextual<br/>detectors.py"]
+  P --> R["Coherencia de red<br/>red.py (líneas A, B, 1)"]
+  Q --> M["Ausencia simultánea<br/>red.py"]
+  C --> F["Pronóstico del día siguiente<br/>pronostico.py"]
+  P --> S["Servicio y motor de reglas<br/>service.py · plataforma.py"]
+  R --> S
+  M --> S
+  F --> S
+  S --> A["App Streamlit<br/>app.py · pages/2_Red_multilinea.py"]
+  S --> O["Operación por lote<br/>scripts/run_daily.py"]
+  O --> L[("Registro de auditoría<br/>JSONL con hashes")]
+```
+
+## La app, módulo por módulo
+Imágenes de la app real, generadas con `make readme-assets` (`scripts/readme_assets.py`). Las secciones 1, 2, 4, 5, 6 y 7 usan los datos históricos reales; la 3 usa archivos de prueba construidos a partir de ellos (`tests/e2e/make_ux_fixtures.py`). Toda alerta es una **anomalía estadística a verificar**, nunca un incidente confirmado.
+
+### 1. Explorar una fecha (Línea A)
+Elige un día y obtén el veredicto, su severidad, el score frente al umbral y los límites del sistema, siempre visibles.
+
+![Veredicto del 28/08/2023: anomalía estadística de severidad extrema en las 18 y 19 h](docs/assets/readme/01_linea_a_veredicto.png)
+
+| Horas y tendencia | Un día normal, para comparar |
+|---|---|
+| ![Afluencia observada frente a la esperada por hora y evolución del score en 60 días](docs/assets/readme/02_linea_a_horas_tendencia.png) | ![Día sin anomalía estadística](docs/assets/readme/03_linea_a_dia_normal.png) |
+
+### 2. Efectos de medición conocidos
+Las jornadas electorales sin cobro de pasaje aparecen como caídas, pero son un efecto de la medición (se cuentan validaciones pagas), y la app lo dice.
+
+![Elecciones del 29/10/2023 clasificadas como efecto de medición](docs/assets/readme/04_linea_a_efecto_medicion.png)
+
+### 3. Cargar un archivo y detectar problemas de datos
+Acepta `.xlsx`/`.csv` en el formato oficial, valida el esquema y separa los problemas de datos (horas faltantes, días en cero) de las anomalías. Ejemplos con archivos de prueba: uno con una caída inyectada el 12/06/2024 a las 17–18 h y otro con ese día en ceros.
+
+| Carga de un archivo | Problema de datos |
+|---|---|
+| ![Resultado de cargar un archivo de prueba de 61 días con una anomalía inyectada](docs/assets/readme/05_carga_archivo.png) | ![Día en ceros (archivo de prueba) clasificado como posible problema de datos](docs/assets/readme/06_problema_datos.png) |
+
+### 4. Red multilínea (11 líneas)
+Esquema de relaciones entre líneas, mapa de desviación por línea y hora, y evaluación del día con el motor de reglas (coherencia de red, ausencia simultánea, cierres programados).
+
+![Página multilínea el 28/08/2023: esquema de la red, mapa de calor y evaluación por línea](docs/assets/readme/07_red_dia.png)
+
+### 5. Pronóstico del día siguiente
+Entradas por línea y hora con banda del 80 % calibrada, comparadas con el dato real cuando existe.
+
+![Pronóstico de la Línea A con banda del 80 % frente al dato real](docs/assets/readme/09_pronostico.png)
+
+### 6. Catálogo de modelos y evidencia
+Qué está adoptado, qué es solo descriptivo y qué se descartó, con el documento de evidencia de cada uno.
+
+![Catálogo de capacidades con su estado y evidencia](docs/assets/readme/10_catalogo.png)
+
+### 7. Vista móvil
+<img src="docs/assets/readme/11_movil_red.png" alt="Esquema de la red en un teléfono" width="320">
 
 ## Validación (resumen)
 Protocolo:
@@ -70,24 +135,28 @@ La verdad de terreno son **anomalías sintéticas** con un catálogo pre-registr
 - Sensibilidad ~50 % a anomalías moderadas, la más débil en aumentos por evento.
 - Falsos positivos en Navidad y Año Nuevo.
 - Readaptación lenta ante cambios de régimen.
-- Solo Línea A.
+- Los criterios D1–D7 se validaron solo en la Línea A; las otras 10 líneas usan el mismo modelo en la plataforma multilínea, con la evaluación de `docs/validacion/F10_fase3_plataforma.md`.
 - La validación primaria es sintética: faltan incidentes operativos verificados. Ver [`docs/MODEL_CARD.md`](docs/MODEL_CARD.md).
 
 ## Estructura
 ```
-app.py                  App Streamlit (nueva)
-src/metro_anomaly/      data, calendar, detectors(_nn), injection, labels, evaluation, artifacts, service
+app.py                  App Streamlit: explorar una fecha o cargar un archivo (Línea A)
+pages/2_Red_multilinea.py  página de la plataforma multilínea (11 líneas, coherencia de red, pronóstico)
+src/metro_anomaly/      data, calendar, detectors(_nn), injection, labels, evaluation, artifacts, service, operations,
+                        simulation; fase 3: red (coherencia y alcance), pronostico, plataforma, operacion_red, fuentes/clima
 scripts/                data_quality, label_quality, run_eval, select_model, evaluate_holdout, evaluate_external,
-                        build_artifact, reproduce, check_determinism
+                        build_artifact, reproduce, check_determinism, run_daily, production_validation
+scripts/fase3/          eda, experimentos de red y pronóstico, build_plataforma, determinismo, simulación de operación
 tests/                  unit/, integration/, e2e/, audit/ (contraste independiente de la auditoría)
 artifacts/modelo.json   modelo final + umbral + procedencia
+artifacts/plataforma/   artefactos de la página multilínea (se reconstruyen con build_plataforma.py)
 configs/seleccion.yaml  selección congelada (y umbrales de las líneas base)
-reports/                calidad de datos, etiquetas, selección DEV, holdout, externo, determinismo
-data/                   archivos oficiales 2019–2024 + eventos_reales.csv
+reports/                calidad de datos, etiquetas, selección DEV, holdout, externo, determinismo; fase3/
+data/                   archivos oficiales 2019–2024, eventos_reales.csv, cierres_programados.csv, clima (Open-Meteo)
 legacy/                 app original (solo referencia; ver legacy/README.md)
 dev/                    notebook y artefactos originales (solo referencia de la auditoría)
 audit/                  auditoría técnica y sus experimentos
-docs/                   PLAN_MAESTRO, BITACORA, MODEL_CARD, DATA_CARD, validacion/
+docs/                   PLAN_MAESTRO, BITACORA, MODEL_CARD, DATA_CARD, REVISION_E2E, validacion/, fase3/, guia_visual/
 ```
 
 ## Validación de producción y UX (fase 2)

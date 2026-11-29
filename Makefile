@@ -1,5 +1,5 @@
 PY ?= python
-.PHONY: install install-research test test-all reproduce app
+.PHONY: install install-research test test-all reproduce app readme-assets
 
 install:            ## runtime + dev
 	$(PY) -m pip install -r requirements-dev.txt && $(PY) -m pip install -e . --no-deps
@@ -20,3 +20,5 @@ determinism:        ## D9: dos ejecuciones en copias aisladas -> reports/determi
 	$(PY) scripts/check_determinism.py
 e2e:                ## requiere node + playwright
 	$(PY) -m pytest -m e2e -s
+readme-assets:      ## regenera las imágenes del README desde la app real (node + playwright)
+	$(PY) scripts/readme_assets.py
