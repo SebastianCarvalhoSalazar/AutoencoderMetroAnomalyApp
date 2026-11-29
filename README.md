@@ -110,6 +110,20 @@ Qué está adoptado, qué es solo descriptivo y qué se descartó, con el docume
 ### 7. Vista móvil
 <img src="docs/assets/readme/11_movil_red.png" alt="Esquema de la red en un teléfono" width="320">
 
+### 8. Cómo funcionan los modelos (página de investigación)
+Explica con días reales cómo decide cada modelo en uso (perfil contextual y coherencia de red) y qué se aprendió del autoencoder estudiado. No genera alertas ni cambia ningún modelo.
+
+![Página de investigación: perfil contextual de un día normal y coherencia de red del 28/08/2023](docs/assets/readme/12_investigacion_modelos.png)
+
+## Líneas de investigación (cerradas)
+Cada una con hipótesis y criterio fijados antes de calcular; ninguna cambió los modelos en uso.
+
+| Línea | Pregunta | Resultado | Documento |
+|---|---|---|---|
+| Autoencoders (A1–A6) | ¿Aportan detección, coherencia entre líneas, aviso de cambio de régimen o un descriptor útil? | Solo A4 se cumple, como descriptivo (AUC 0,877 con 9 eventos); A1, A2 y A5 no cumplen; A3 descartada; A6 bloqueada | [`docs/investigacion_autoencoders/INFORME.md`](docs/investigacion_autoencoders/INFORME.md) |
+| Persistencia del error del pronóstico (P1) | ¿Corregir con el error de ayer (AR(1)) mejora el pronóstico? | No cumple: r = +0,40 % [−2,37 %; +3,72 %]; réplica −3,51 % | [`docs/investigacion_pronostico/PLAN.md`](docs/investigacion_pronostico/PLAN.md) |
+| Efectos mixtos para festivos (M1) | ¿Un efecto por identidad de festivo baja las alertas en festivos a ≤ 10 %? | No cumple: sigue en 11,1 % (Navidad y Año Nuevo) | [`docs/investigacion_mixtos/PLAN.md`](docs/investigacion_mixtos/PLAN.md) |
+
 ## Validación (resumen)
 Protocolo:
 - DEV (2022-01…2023-06) para seleccionar el modelo, con rolling origin mensual;
@@ -142,8 +156,11 @@ La verdad de terreno son **anomalías sintéticas** con un catálogo pre-registr
 ```
 app.py                  App Streamlit: explorar una fecha o cargar un archivo (Línea A)
 pages/2_Red_multilinea.py  página de la plataforma multilínea (11 líneas, coherencia de red, pronóstico)
+pages/3_Investigacion_modelos.py  página de investigación: cómo deciden los modelos (no genera alertas)
 src/metro_anomaly/      data, calendar, detectors(_nn), injection, labels, evaluation, artifacts, service, operations,
                         simulation; fase 3: red (coherencia y alcance), pronostico, plataforma, operacion_red, fuentes/clima
+                        investigación: detectors_mixtos (M1), AEMultilineDetector en detectors_nn
+scripts/investigacion_*/  autoencoders, pronóstico (P1) y efectos mixtos (M1); reports/investigacion_*/ sus resultados
 scripts/                data_quality, label_quality, run_eval, select_model, evaluate_holdout, evaluate_external,
                         build_artifact, reproduce, check_determinism, run_daily, production_validation
 scripts/fase3/          eda, experimentos de red y pronóstico, build_plataforma, determinismo, simulación de operación
