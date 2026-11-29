@@ -538,3 +538,11 @@ Reproducción del WAPE vigente correcta (0,0555; 69 252 filas). Holdout: r = +0,
 5 de 11 líneas empeoran más de 1 % (H y K −4,7 %); réplica en DEV tardío r = −3,51 % [−6,61 %; −0,23 %]. φ positivos (0,10–0,41),
 pero la corrección no generaliza. Descriptivo: AUC H6 sube en 9/11 líneas; WAPE post-festivo 0,0798 → 0,0775 (no confirmatorio).
 No se cambia `forecast_day`. Script: `scripts/investigacion_pronostico/p1_persistencia.py`; salida: `reports/investigacion_pronostico/`.
+
+## 2026-11-29 — [M1] Efectos mixtos para los festivos: diseño fijado ANTES de programar y calcular
+
+Pre-registro en `docs/investigacion_mixtos/PLAN.md`. Objetivo: el criterio D3 (alertas en festivos ≤ 10 %), que el vigente no
+cumple (11,1 %: Navidad y Año Nuevo). Diseño: festivo = mediana de los domingos no festivos de los 56 días previos + efecto por
+identidad de festivo estimado con empírico de Bayes (efecto aleatorio por hora) sobre los festivos 2019–M−1 sin COVID. Criterio:
+D3 en holdout, sin pérdida de recall moderado (IC con límite superior ≥ 0), D1 y D4, y réplica 2019 con festivos ≤ 6,7 % y D6.
+Debilidades declaradas: el holdout ya se conoce (por eso la réplica 2019) y D3 se decide por una alerta de 18.
